@@ -29,6 +29,7 @@ public class StudentService {
         student.setEmail(request.email());
         student.setDepartment(dept);
         Student saved = students.save(student);
+        System.out.println("student created successfully!...");
         return toResponse(saved);
     }
 
