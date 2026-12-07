@@ -34,6 +34,24 @@ public class StudentService {
     }
 
     @Transactional
+    public StudentResponse update(Long id, StudentRequest request) {
+        Student student = findStudent(id);
+        Department dept = departments.findById(request.departmentId()).orElseThrow(() -> new ResourceNotFoundException("Department not found: " + request.departmentId()));
+        student.setName(request.name());
+        student.setEmail(request.email());
+        student.setDepartment(dept);
+        // Flush so a duplicate email surfaces as DataIntegrityViolationException (409) here.
+        return toResponse(students.saveAndFlush(student));
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        // Profile is removed via cascade; student_courses join rows are removed with the owning side.
+        students.delete(findStudent(id));
+        students.flush();
+    }
+
+    @Transactional
     public ProfileResponse addProfile(Long studentId, ProfileRequest request) {
         Student student = findStudent(studentId);
         if (student.getProfile() != null)

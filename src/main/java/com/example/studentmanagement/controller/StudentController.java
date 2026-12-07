@@ -22,6 +22,17 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
+    @PutMapping("/{id}")
+    public StudentResponse update(@PathVariable Long id, @Valid @RequestBody StudentRequest request) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping("/{id}/profile")
     public ResponseEntity<ProfileResponse> profile(@PathVariable Long id, @Valid @RequestBody ProfileRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.addProfile(id, request));
